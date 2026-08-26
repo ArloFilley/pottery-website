@@ -1,0 +1,25 @@
+{{ define "main" }}
+<section class="hero center no-mobile">
+  <h1>{{ .Title }}</h1>
+</section>
+<section class="content things">
+  <img class="no-mobile" src="/gallery/28-image-32/Image-32.jpeg" />
+  <img class="no-mobile" src="/gallery/26-image-30/Image-30.jpeg" />
+  <div class="text">
+    <h2>{{ .Params.aboutTitle }}</h2>
+    <p>{{ .Params.aboutContent }}</p>
+  </div>
+</section>
+<section class="content things">
+  <div class="text">
+    <h2>{{ .Params.wiu2Title }}</h2>
+    <ul class="what-im-up-to-list">
+      {{ range .Params.wiu2Content }}
+      <li>{{ . }}</li>
+      {{ end }}
+    </ul>
+  </div>
+  <img src="/gallery/27-image-31/Image-31.jpeg" />
+  <img src="/gallery/33-image-6/Image-6.jpeg" />
+</section>
+{{ end }}

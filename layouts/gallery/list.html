@@ -1,0 +1,14 @@
+{{ define "main" }}
+<section class="hero">
+  <h1>{{ .Title }}</h1>
+</section>
+<section class="gallery-grid">
+  {{ range .Pages }} {{ $img := .Resources.GetMatch
+  "*.{jpeg,jpg,png,JPEG,JPG,PNG}" }} {{ if $img }} {{ $thumb := $img.Resize
+  "600x" }}
+  <div class="gallery-item">
+    <img src="{{ $thumb.RelPermalink }}" alt="{{ .Title }}" />
+  </div>
+  {{ end }} {{ end }}
+</section>
+{{ end }}
